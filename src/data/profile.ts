@@ -4,7 +4,7 @@ export const profile: ProfileInfo = {
   name: "Abdul Ahad Shah",
   monogram: "AAS",
   title:
-    "Software Engineer | .NET & Angular Developer | Full-Stack Developer | AI Enthusiast",
+    "Software Engineer | .NET, Angular & Node.js Developer | Full-Stack Developer | AI Enthusiast",
   roles: [
     "Software Engineer",
     ".NET & Angular Developer",
@@ -16,13 +16,13 @@ export const profile: ProfileInfo = {
   availabilityLabel: "Software Engineer · Pakistan",
   heroHeadline: ["I Build Digital Products.", "I Engineer Experiences."],
   heroSubheadline:
-    "I'm Abdul Ahad Shah, a Software Engineer working across .NET, Angular, and full-stack systems—actively building applied AI workflows with RAG, tool-calling agents, and structured data pipelines.",
+    "I'm Abdul Ahad Shah, a Software Engineer working across .NET, Angular, Node.js, and full-stack systems—actively building applied AI workflows with RAG, tool-calling agents, and structured data pipelines.",
   aboutLead:
     "Grounded in Computer Science fundamentals from UET Peshawar and focused on building reliable, well-structured software across backend APIs, large-scale data layers, modern web interfaces, and applied AI workflows.",
   aboutParagraphs: [
     "My engineering path moved from studying core software systems and algorithms during my BS in Computer Science to delivering full-stack web applications across enterprise and product environments.",
     "At TAK Devs in Islamabad, I work on enterprise-level software across Angular, .NET Core, C#, PostgreSQL, and RESTful integrations—managing high-volume datasets, structured data pipelines, and business-critical workflows.",
-    "Beyond enterprise engineering, I design and build independent software products like FarmOS—applying multi-tenant PostgreSQL architecture, bilingual accessibility, and active AI prototyping with RAG pipelines, structured LLM outputs, and tool-calling assistants.",
+    "Beyond enterprise engineering, I design and build independent software products like AgriStack—powered by Node.js, multi-tenant PostgreSQL architecture, bilingual accessibility, and active AI prototyping with RAG pipelines, structured LLM outputs, and tool-calling assistants.",
   ],
   education: {
     degree: "BS Computer Science",
@@ -38,13 +38,13 @@ export const profile: ProfileInfo = {
   interests: {
     heading: "Applied AI & Engineering Roadmap",
     intro:
-      "Alongside my enterprise engineering in .NET, Angular, and large-scale data systems, I actively learn and ship applied AI capabilities—integrating retrieval pipelines, data ingestion, evaluation checks, and tool-calling agents into personal projects like FarmOS.",
+      "Alongside my enterprise engineering in .NET, Angular, Node.js, and large-scale data systems, I actively learn and ship applied AI capabilities—integrating retrieval pipelines, data ingestion, evaluation checks, and tool-calling agents into personal projects like AgriStack.",
     items: [
       {
         title: "RAG & Vector Retrieval Pipelines",
         description:
-          "Learning and building document chunking, embeddings, and semantic search pipelines to power grounded domain Q&A over relational farm and financial data in FarmOS.",
-        tag: "Applied in FarmOS",
+          "Learning and building document chunking, embeddings, and semantic search pipelines to power grounded domain Q&A over relational farm and financial data in AgriStack.",
+        tag: "Applied in AgriStack",
       },
       {
         title: "AI Agents & Tool Calling",

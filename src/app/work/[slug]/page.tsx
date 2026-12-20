@@ -10,8 +10,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  AgriStackVisual,
   EnterpriseSystemsVisual,
-  FarmOSVisual,
 } from "@/components/sections/project-visuals";
 import { ArchitecturalBadge } from "@/components/ui/badge";
 import { ArchitecturalButton } from "@/components/ui/button";
@@ -75,10 +75,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const planned = project.capabilities.filter((c) => c.status === "planned");
 
   return (
-    <main className="min-h-screen bg-canvas bg-architectural-grid pt-28 pb-24">
+    <main className="min-h-screen pt-28 pb-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Top Breadcrumb Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
           <Link
             href="/#work"
             className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-ink-secondary transition-colors hover:text-amber-accent"
@@ -139,8 +139,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     external
                     variant="primary"
                   >
-                    <span>Visit Live Project</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <span>Explore Live Project</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </ArchitecturalButton>
                 )}
                 {project.links.github && (
@@ -160,7 +160,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           {/* Visual Schematic */}
           <div className="lg:col-span-6">
             {project.layoutVariant === "flagship-saas" ? (
-              <FarmOSVisual />
+              <AgriStackVisual liveUrl={project.links?.live} />
             ) : (
               <EnterpriseSystemsVisual />
             )}
@@ -170,11 +170,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         {/* Architecture Notes & Technology Matrix */}
         <section
           aria-label="Technical Architecture and Capabilities"
-          className="mt-16 grid grid-cols-1 gap-8 border-t border-white/[0.08] pt-14 lg:grid-cols-12"
+          className="mt-16 grid grid-cols-1 gap-8 border-t border-line pt-14 lg:grid-cols-12"
         >
           {/* Left: Architecture & Capabilities */}
           <div className="space-y-8 lg:col-span-7">
-            <div className="border border-white/[0.09] bg-surface/75 p-6 sm:p-8">
+            <div className="border border-line bg-surface/80 p-6 sm:p-8">
               <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-amber-accent">
                 Architecture &amp; Engineering Notes
               </h2>
@@ -194,19 +194,19 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </ul>
             </div>
 
-            <div className="border border-white/[0.09] bg-surface/75 p-6 sm:p-8">
-              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">
+            <div className="border border-line bg-surface/80 p-6 sm:p-8">
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-accent">
                 Implemented Capabilities
               </h2>
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {implemented.map((cap) => (
                   <div
                     key={cap.label}
-                    className="border border-white/[0.07] bg-canvas/80 p-4"
+                    className="border border-line bg-canvas/80 p-4"
                   >
                     <div className="flex items-center gap-2">
                       <CheckCircle2
-                        className="h-4 w-4 shrink-0 text-emerald-400"
+                        className="h-4 w-4 shrink-0 text-emerald-accent"
                         aria-hidden="true"
                       />
                       <h3 className="font-display text-sm font-semibold text-ink">
@@ -221,7 +221,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </div>
 
               {planned.length > 0 && (
-                <div className="mt-8 border-t border-dashed border-white/12 pt-6">
+                <div className="mt-8 border-t border-dashed border-line-strong pt-6">
                   <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-amber-accent">
                     Planned / Under Development
                   </h3>
@@ -264,7 +264,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 {project.technologies.map((group) => (
                   <div
                     key={group.group}
-                    className="border-b border-white/[0.07] pb-5 last:border-b-0 last:pb-0"
+                    className="border-b border-line pb-5 last:border-b-0 last:pb-0"
                   >
                     <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
                       {group.group}
@@ -279,7 +279,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </div>
             </ArchitecturalFrame>
 
-            <div className="border border-white/[0.09] bg-surface/60 p-6">
+            <div className="border border-line bg-surface/70 p-6">
               <h2 className="font-display text-lg font-semibold text-ink">
                 Want to discuss this architecture?
               </h2>
@@ -299,10 +299,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         {/* Next Project Navigation */}
         {nextProject && (
-          <div className="mt-16 border-t border-white/[0.08] pt-10">
+          <div className="mt-16 border-t border-line pt-10">
             <Link
               href={`/work/${nextProject.slug}`}
-              className="group flex flex-col justify-between gap-4 border border-white/[0.09] bg-surface/50 p-6 transition-colors hover:border-amber-accent/50 hover:bg-surface sm:flex-row sm:items-center sm:p-8"
+              className="group flex flex-col justify-between gap-4 border border-line bg-surface/60 p-6 transition-colors hover:border-amber-accent/50 hover:bg-surface sm:flex-row sm:items-center sm:p-8"
             >
               <div>
                 <span className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">

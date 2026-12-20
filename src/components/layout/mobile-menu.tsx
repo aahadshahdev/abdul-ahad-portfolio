@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { navigationItems } from "@/data/navigation";
 import { profile, socialLinks } from "@/data/profile";
 
@@ -46,10 +47,10 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#090A0C]/98 px-6 py-6 backdrop-blur-xl md:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-canvas/98 px-6 py-6 backdrop-blur-xl md:hidden"
         >
           {/* Drawer Header */}
-          <div className="flex items-center justify-between border-b border-white/10 pb-5">
+          <div className="flex items-center justify-between border-b border-line pb-5">
             <Link
               href="/#home"
               onClick={onClose}
@@ -63,14 +64,17 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               </span>
             </Link>
 
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close navigation menu"
-              className="flex h-11 w-11 items-center justify-center border border-white/15 bg-surface text-ink transition-colors hover:border-amber-accent/60 focus-visible:outline-2 focus-visible:outline-amber-accent"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            <div className="flex items-center gap-2.5">
+              <ThemeToggle />
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close navigation menu"
+                className="flex h-11 w-11 items-center justify-center border border-line-strong bg-surface text-ink transition-colors hover:border-amber-accent/60 focus-visible:outline-2 focus-visible:outline-amber-accent"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
           </div>
 
           {/* Indexed Editorial Links */}
@@ -90,7 +94,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   <Link
                     href={item.href}
                     onClick={onClose}
-                    className="group flex items-baseline justify-between border-b border-white/[0.06] py-3.5 transition-colors hover:border-amber-accent/40"
+                    className="group flex items-baseline justify-between border-b border-line py-3.5 transition-colors hover:border-amber-accent/40"
                   >
                     <div className="flex items-baseline gap-4">
                       <span className="font-mono text-xs text-amber-accent">
@@ -108,7 +112,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           </nav>
 
           {/* Drawer Footer */}
-          <div className="border-t border-white/10 pt-5">
+          <div className="border-t border-line pt-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
               {profile.location} · {profile.email}
             </p>

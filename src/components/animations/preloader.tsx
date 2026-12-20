@@ -50,7 +50,7 @@ export function Preloader() {
             y: "-100%",
             transition: { duration: 0.55, ease: ARCHITECTURAL_EASE },
           }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090A0C] px-6"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-canvas px-6"
         >
           <div className="relative flex flex-col items-center">
             <motion.div
@@ -72,7 +72,7 @@ export function Preloader() {
               Systems · Architecture · Product
             </motion.p>
 
-            <div className="mt-6 h-px w-44 overflow-hidden bg-white/10">
+            <div className="mt-6 h-px w-44 overflow-hidden bg-line-strong">
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}

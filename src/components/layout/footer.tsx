@@ -7,12 +7,12 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.08] bg-canvas">
+    <footer className="relative z-10 border-t border-line bg-canvas/80 backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center border border-white/15 bg-surface font-display text-xs font-bold text-ink">
+              <span className="flex h-8 w-8 items-center justify-center border border-line-strong bg-surface font-display text-xs font-bold text-ink">
                 {profile.monogram}
               </span>
               <span className="font-display text-base font-semibold tracking-tight text-ink">
@@ -20,8 +20,8 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-3 max-w-md text-sm text-ink-secondary">
-              Software Engineer specializing in .NET, Angular, and full-stack
-              product systems. Based in {profile.location}.
+              Software Engineer specializing in .NET, Angular, Node.js, and
+              full-stack product systems. Based in {profile.location}.
             </p>
           </div>
 
@@ -38,7 +38,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
           <p className="font-mono text-xs text-ink-muted">
             © {currentYear} {profile.name}.
           </p>

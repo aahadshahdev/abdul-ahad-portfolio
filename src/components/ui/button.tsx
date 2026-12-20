@@ -7,11 +7,11 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-amber-accent text-[#090A0C] font-medium hover:bg-[#F0B84F] border border-amber-accent shadow-[0_0_24px_rgba(229,169,60,0.16)]",
+    "bg-amber-accent text-amber-ink font-medium hover:bg-amber-hover border border-amber-accent shadow-[0_0_24px_rgba(229,169,60,0.18)] hover:shadow-[0_6px_26px_rgba(229,169,60,0.28)]",
   secondary:
-    "bg-surface/90 text-ink border border-white/15 hover:border-amber-accent/60 hover:bg-surface-hover",
+    "bg-surface/95 text-ink border border-line-strong hover:border-amber-accent/60 hover:bg-surface-hover",
   ghost:
-    "bg-transparent text-ink-secondary border border-transparent hover:text-ink hover:border-white/10",
+    "bg-transparent text-ink-secondary border border-transparent hover:text-ink hover:border-line",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -21,7 +21,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const baseStyles =
-  "group inline-flex items-center justify-center gap-2.5 rounded-sm font-sans transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-accent disabled:pointer-events-none disabled:opacity-50";
+  "group inline-flex items-center justify-center gap-2.5 rounded-sm font-sans transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-accent disabled:pointer-events-none disabled:opacity-50";
 
 type CommonProps = {
   variant?: ButtonVariant;

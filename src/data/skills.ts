@@ -64,12 +64,12 @@ export const skillCategories: SkillCategory[] = [
     title: "AI & Applied Engineering",
     code: "05 / APPLIED AI",
     description:
-      "Technologies I am actively learning and applying in personal projects like FarmOS—connecting LLMs, retrieval pipelines, data ingestion, and tool-calling agents to real domain workflows.",
+      "Technologies I am actively learning and applying in personal projects like AgriStack—connecting LLMs, retrieval pipelines, data ingestion, and tool-calling agents to real domain workflows.",
     isExploration: true,
     items: [
       {
         name: "LLM Integration & Structured Outputs",
-        context: "Schema-constrained JSON, prompt engineering & FarmOS assistant prototyping",
+        context: "Schema-constrained JSON, prompt engineering & AgriStack assistant prototyping",
       },
       {
         name: "RAG & Vector Retrieval",
@@ -89,7 +89,7 @@ export const skillCategories: SkillCategory[] = [
       },
       {
         name: "Applied SaaS AI Integration",
-        context: "Building domain-specific assistants & automation inside FarmOS",
+        context: "Building domain-specific assistants & automation inside AgriStack",
       },
     ],
   },

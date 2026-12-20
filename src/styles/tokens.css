@@ -1,29 +1,96 @@
-:root {
-  /* Obsidian Editorial Canvas */
+:root,
+html.dark {
+  /* Obsidian Editorial Canvas (Dark Mode) */
   --bg-canvas: #090a0c;
   --bg-surface: #111318;
   --bg-surface-hover: #171a21;
   --bg-elevated: #1c2029;
-  --bg-glass: rgba(17, 19, 24, 0.78);
+  --bg-card-inset: #0d0f14;
+  --bg-glass: rgba(9, 10, 12, 0.85);
 
   /* Structural Hairlines */
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.22);
   --border-accent: rgba(229, 169, 60, 0.4);
 
   /* Typography Ink */
   --text-primary: #f4f4f0;
-  --text-secondary: #9ca3af;
-  --text-muted: #646b7a;
+  --text-secondary: #a1a7b3;
+  --text-muted: #6c7382;
 
   /* Architectural Accents */
   --accent-primary: #e5a93c;
   --accent-primary-hover: #f0b84f;
+  --accent-primary-ink: #090a0c;
   --accent-primary-soft: rgba(229, 169, 60, 0.12);
   --accent-tech: #7dd3fc;
   --accent-tech-soft: rgba(125, 211, 252, 0.1);
   --status-active: #34d399;
 
+  /* Blueprint Grid & Atmosphere */
+  --grid-line: rgba(255, 255, 255, 0.032);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --hero-glow-amber: rgba(229, 169, 60, 0.075);
+  --hero-glow-tech: rgba(125, 211, 252, 0.05);
+  --portrait-rim-amber: rgba(229, 169, 60, 0.22);
+  --portrait-rim-tech: rgba(125, 211, 252, 0.14);
+  --portrait-rim-light: rgba(255, 255, 255, 0.045);
+  --ambient-spotlight: rgba(229, 169, 60, 0.11);
+  --ambient-spotlight-tech: rgba(125, 211, 252, 0.07);
+  --ambient-orb-amber: rgba(229, 169, 60, 0.1);
+  --ambient-orb-tech: rgba(125, 211, 252, 0.08);
+  --ambient-beam-amber: rgba(229, 169, 60, 0.55);
+  --ambient-beam-tech: rgba(125, 211, 252, 0.48);
+
   /* Motion Curves */
   --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+html.light {
+  /* Warm Alabaster Blueprint Canvas (Light Mode) */
+  --bg-canvas: #f5f4ef;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #eceae2;
+  --bg-elevated: #e4e1d7;
+  --bg-card-inset: #faf9f5;
+  --bg-glass: rgba(245, 244, 239, 0.88);
+
+  /* Structural Hairlines */
+  --border-subtle: rgba(17, 19, 24, 0.09);
+  --border-medium: rgba(17, 19, 24, 0.16);
+  --border-strong: rgba(17, 19, 24, 0.26);
+  --border-accent: rgba(180, 109, 6, 0.42);
+
+  /* Typography Ink */
+  --text-primary: #111318;
+  --text-secondary: #484f5e;
+  --text-muted: #687080;
+
+  /* Architectural Accents */
+  --accent-primary: #b86e04;
+  --accent-primary-hover: #9a5a02;
+  --accent-primary-ink: #ffffff;
+  --accent-primary-soft: rgba(184, 110, 4, 0.11);
+  --accent-tech: #0369a1;
+  --accent-tech-soft: rgba(3, 105, 161, 0.09);
+  --status-active: #059669;
+
+  /* Blueprint Grid & Atmosphere */
+  --grid-line: rgba(17, 19, 24, 0.045);
+  --scrollbar-thumb: rgba(17, 19, 24, 0.18);
+  --hero-glow-amber: rgba(184, 110, 4, 0.085);
+  --hero-glow-tech: rgba(3, 105, 161, 0.065);
+  --portrait-rim-amber: rgba(184, 110, 4, 0.18);
+  --portrait-rim-tech: rgba(3, 105, 161, 0.14);
+  --portrait-rim-light: rgba(17, 19, 24, 0.04);
+  --ambient-spotlight: rgba(184, 110, 4, 0.1);
+  --ambient-spotlight-tech: rgba(3, 105, 161, 0.075);
+  --ambient-orb-amber: rgba(184, 110, 4, 0.085);
+  --ambient-orb-tech: rgba(3, 105, 161, 0.075);
+  --ambient-beam-amber: rgba(184, 110, 4, 0.45);
+  --ambient-beam-tech: rgba(3, 105, 161, 0.42);
+
+  color-scheme: light;
 }

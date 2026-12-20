@@ -2,17 +2,20 @@ import type { ProjectItem } from "@/types/portfolio";
 
 export const projects: ProjectItem[] = [
   {
-    slug: "farmos",
+    slug: "agristack",
     index: "01",
-    title: "FarmOS",
+    title: "AgriStack",
     category: "Personal SaaS Product",
     tagline: "One platform. Every farm. Every animal.",
     summary:
-      "A multi-tenant farm and livestock management SaaS platform built to unify daily operations across poultry, livestock, inventory, procurement, sales, expenses, and farm financial records.",
+      "A multi-tenant farm and livestock management SaaS platform built with Node.js, Express.js, React, and PostgreSQL to unify daily operations across poultry, livestock, inventory, procurement, sales, expenses, and farm financial records.",
     overview:
-      "FarmOS is an independent full-stack SaaS product built to replace fragmented paper registers and disconnected spreadsheets in agricultural operations. Engineered around strict multi-tenant data isolation in PostgreSQL and token-secured session management, it structures day-to-day shed, flock, procurement, and financial ledger workflows in both Urdu and English.",
+      "AgriStack is an independent full-stack SaaS product built to replace fragmented paper registers and disconnected spreadsheets in agricultural operations. Engineered around strict multi-tenant data isolation in PostgreSQL, a modular Node.js and Express.js backend API, and token-secured session management, it structures day-to-day shed, flock, procurement, and financial ledger workflows in both Urdu and English.",
     layoutVariant: "flagship-saas",
-    contextLabel: "Personal SaaS Product · Multi-Tenant Architecture",
+    contextLabel: "Personal SaaS Product · Node.js & Multi-Tenant Architecture",
+    links: {
+      live: "https://agri-stack.vercel.app/",
+    },
     architectureNotes: [
       "Multi-tenant SaaS data architecture isolating tenant farm records across PostgreSQL schemas/rows.",
       "Stateless JWT access tokens paired with HttpOnly refresh cookies for secure session lifecycle management.",

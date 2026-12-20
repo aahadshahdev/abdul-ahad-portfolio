@@ -11,7 +11,7 @@ export function BeyondTheCodeSection() {
     <section
       id="interests"
       aria-labelledby="beyond-heading"
-      className="relative border-t border-white/[0.08] bg-canvas py-24 md:py-32"
+      className="relative border-t border-line py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
@@ -36,7 +36,7 @@ export function BeyondTheCodeSection() {
             const Icon = INTEREST_ICONS[idx % INTEREST_ICONS.length] ?? Sparkles;
             return (
               <ScrollReveal key={item.title} delay={idx * 0.06}>
-                <article className="flex h-full flex-col justify-between border border-white/[0.09] bg-surface/65 p-6 transition-colors hover:border-steel-accent/40 hover:bg-surface">
+                <article className="flex h-full flex-col justify-between border border-line bg-surface/75 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-steel-accent/45 hover:bg-surface">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex h-9 w-9 items-center justify-center border border-steel-accent/30 bg-steel-accent/10 text-steel-accent">
@@ -55,7 +55,7 @@ export function BeyondTheCodeSection() {
                     </p>
                   </div>
 
-                  <div className="mt-6 border-t border-white/[0.06] pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                  <div className="mt-6 border-t border-line pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                     Learning &amp; Applied in Projects
                   </div>
                 </article>

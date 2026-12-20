@@ -1,8 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Menu } from "lucide-react";
+import { motion } from "framer-motion";
+import { Menu } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { navigationItems } from "@/data/navigation";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/cn";
@@ -52,7 +54,7 @@ export function Navbar() {
         className={cn(
           "fixed top-0 right-0 left-0 z-40 transition-all duration-300",
           scrolled
-            ? "border-b border-white/[0.08] bg-[#090A0C]/85 backdrop-blur-md"
+            ? "border-b border-line bg-glass backdrop-blur-md"
             : "border-b border-transparent bg-transparent"
         )}
       >
@@ -63,7 +65,7 @@ export function Navbar() {
             aria-label={`${profile.name} — Home`}
             className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-accent"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center border border-white/15 bg-surface font-display text-sm font-bold tracking-tight text-ink transition-colors group-hover:border-amber-accent/60">
+            <span className="relative flex h-9 w-9 items-center justify-center border border-line-strong bg-surface font-display text-sm font-bold tracking-tight text-ink transition-colors group-hover:border-amber-accent/60">
               {profile.monogram}
               <span
                 aria-hidden="true"
@@ -75,7 +77,7 @@ export function Navbar() {
                 {profile.name}
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-                .NET · Angular · Full-Stack
+                .NET · Angular · Node.js
               </span>
             </div>
           </Link>
@@ -107,7 +109,9 @@ export function Navbar() {
                   </span>
                   <span>{item.label}</span>
                   {isActive && (
-                    <span
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
                       aria-hidden="true"
                       className="absolute right-3 bottom-1 left-3 h-px bg-amber-accent"
                     />
@@ -117,15 +121,9 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Desktop CTA & Mobile Trigger */}
-          <div className="flex items-center gap-3">
-            <a
-              href={`mailto:${profile.email}`}
-              className="hidden items-center gap-1.5 border border-white/15 bg-surface px-3.5 py-2 font-mono text-xs text-ink transition-colors hover:border-amber-accent/60 hover:text-amber-accent focus-visible:outline-2 focus-visible:outline-amber-accent md:inline-flex"
-            >
-              <span>Start a Conversation</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+          {/* Theme Toggle & Mobile Trigger */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <ThemeToggle />
 
             <button
               type="button"
@@ -133,7 +131,7 @@ export function Navbar() {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
-              className="flex h-10 w-10 items-center justify-center border border-white/15 bg-surface text-ink transition-colors hover:border-amber-accent/60 focus-visible:outline-2 focus-visible:outline-amber-accent lg:hidden"
+              className="flex h-9 w-9 items-center justify-center border border-line-strong bg-surface text-ink transition-colors hover:border-amber-accent/60 focus-visible:outline-2 focus-visible:outline-amber-accent lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>

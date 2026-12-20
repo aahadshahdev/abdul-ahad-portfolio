@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import Script from "next/script";
+import { AmbientBackground } from "@/components/animations/ambient-background";
+import { GsapCursor } from "@/components/animations/gsap-cursor";
 import { Preloader } from "@/components/animations/preloader";
+import { ScrollProgress } from "@/components/animations/scroll-progress";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { profile, socialLinks } from "@/data/profile";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
@@ -49,7 +54,7 @@ export const metadata: Metadata = {
     "Full-Stack Developer",
     "Next.js",
     "TypeScript",
-    "FarmOS",
+    "AgriStack",
     "Applied AI",
     "RAG",
     "AI Agents",
@@ -77,9 +82,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090a0c",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#090a0c" },
+  ],
+  colorScheme: "dark light",
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('aas-theme');
+    var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+    var root = document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme);
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -127,25 +149,36 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-canvas text-ink font-sans antialiased">
+        <Script id="aas-theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-amber-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#090A0C]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-amber-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-amber-ink"
         >
           Skip to main content
         </a>
-        <SmoothScrollProvider>
-          <Preloader />
-          <Navbar />
-          <div id="main-content">{children}</div>
-          <Footer />
-        </SmoothScrollProvider>
+        <ThemeProvider>
+          <SmoothScrollProvider>
+            <Preloader />
+            <AmbientBackground />
+            <GsapCursor />
+            <ScrollProgress />
+            <Navbar />
+            <div id="main-content" className="relative z-10">
+              {children}
+            </div>
+            <Footer />
+          </SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
