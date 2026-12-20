@@ -163,7 +163,7 @@ export function AboutSection() {
                       className="flex items-center justify-between border-b border-line pb-3"
                     >
                       <dt className="text-ink-muted">CURRENT ROLE</dt>
-                      <dd className="text-amber-accent">Junior Software Engineer</dd>
+                      <dd className="text-amber-accent">Software Engineer</dd>
                     </div>
                     <div
                       data-about-meta

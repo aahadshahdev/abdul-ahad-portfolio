@@ -5,7 +5,7 @@ export const experiences: ExperienceItem[] = [
     id: "tak-devs",
     company: "TAK Devs (Private) Limited",
     location: "Islamabad",
-    role: "Junior Software Engineer",
+    role: "Software Engineer",
     period: "2 September 2025 — Present",
     isCurrent: true,
     summary:

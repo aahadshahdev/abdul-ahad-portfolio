@@ -114,7 +114,7 @@ export default function RootLayout({
     name: profile.name,
     url: siteUrl,
     email: `mailto:${profile.email}`,
-    jobTitle: "Junior Software Engineer",
+    jobTitle: "Software Engineer",
     worksFor: {
       "@type": "Organization",
       name: "TAK Devs (Private) Limited",
