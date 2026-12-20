@@ -57,6 +57,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "VS Code", context: "Primary TypeScript & full-stack workspace" },
       { name: "Postman", context: "API contract testing & auth verification" },
       { name: "Google Antigravity", context: "Agentic engineering & workflow tooling" },
+      { name: "Claude", context: "AI-assisted architecture, coding & review" },
     ],
   },
   {
